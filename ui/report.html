@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RS-EoT · 遥感图像理解与多阶段推理训练</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f9;color:#20344e;font:18px/1.7 "Microsoft YaHei","PingFang SC",sans-serif}
+main{max-width:988px;margin:0 auto 48px}
+header{padding:38px 14px 8px}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:34px;line-height:1.45}
+h2{font-size:26px;border-bottom:2px solid #2c4867;padding:0 0 6px;margin:20px 14px 8px}
+header p{font-size:17px;color:#516780}
+section>p{padding:6px 14px 14px}
+.panel{background:white;padding:12px 14px 14px;line-height:1.38}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#tanks .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+figure{text-align:center;font-size:22px}
+img{display:block;width:100%;height:auto}
+figcaption{font-weight:600;font-size:23px;margin-top:10px}
+figure p{font-size:23px;margin-top:2px;color:#283f5e;font-variant-numeric:tabular-nums}
+.scene{position:relative;overflow:hidden}
+.box{position:absolute;pointer-events:none;box-shadow:0 0 0 1px #0009,inset 0 0 0 1px #0008}
+.truth{border:3px solid #2dff9b}
+.estimate{border:3px dashed #ffe23e}
+.legend{text-align:center;display:flex;gap:40px;justify-content:center;align-items:center;font-size:22px;margin:0 0 10px}
+.legend span{display:flex;align-items:center;gap:10px}
+.legend i{display:inline-block;width:48px;height:4px;border-width:0 0 4px;filter:drop-shadow(0 0 1px #283f5e)}
+.legend .truth{border-color:#0cbd72}
+.legend .estimate{border-color:#ffc000}
+#counts figcaption{font-size:25px}
+#counts b{font-size:25px;color:#075e6d}
+strong{color:#075e6d}
+details{margin:18px 14px}
+summary{font-size:20px;cursor:pointer;font-weight:700}
+.tablebox{overflow-x:auto}
+table{border-collapse:collapse;background:white;font-size:16px;margin:10px 0;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;border-bottom:1px solid #d7dfe6;padding:7px 10px}
+td+td,th+th{white-space:nowrap;text-align:right}
+th{background:#442574;color:white}
+.contrast{margin:20px 14px}
+.contrast table{font-size:17px}
+.contrast tbody tr:last-child{font-weight:700;background:#dfebf1}
+.note{font-size:17px;color:#516780}
+@media(max-width:950px){#localize figcaption{font-size:20px}}
+@media(max-width:810px){
+html body{font-size:18px}
+.grid,#tanks .grid{grid-template-columns:1fr}
+figure{max-width:512px;margin:auto}
+.legend{font-size:19px;gap:24px}
+h1{font-size:27px}h2{font-size:24px}
+figcaption,#counts figcaption{font-size:21px}
+figure p,#counts b{font-size:19px}
+}
+@media print{body{background:white}.panel,figure{break-inside:avoid}h2{break-after:avoid}}
+
+body{border-top:6px solid #502580;background:#f6f6fa}
+header{padding-bottom:20px}
+header p{color:#542488;font-weight:600}
+h1{margin:12px 0;font-size:clamp(23px,3vw,34px);color:#292141}
+h2{margin:34px 14px 12px;color:#4d2178;border-color:#6b429c}
+h3{margin:20px 14px 6px;font-size:21px}
+nav{display:flex;gap:10px 26px;flex-wrap:wrap;border-bottom:1px solid #c6bfdb;padding:0 14px 14px}
+a{color:#542789;text-decoration-thickness:1px;text-underline-offset:4px}
+nav a{text-decoration:none;font-size:17px;font-weight:600}
+details{padding:8px 15px;background:#fff;border-left:3px solid #9879bb}
+summary{font-size:17px;color:#4d2178}
+details p{margin:8px 0;font-size:16px;overflow-wrap:anywhere}
+.samples{margin:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.samples figure{background:white;display:flex;gap:14px;padding:12px;text-align:left;align-items:center}
+.samples img{width:36%}
+.samples figcaption{font-size:16px;font-weight:400;margin:0}
+.results{background:white;margin-top:22px;padding:5px 0}
+.results .panel{margin:0}
+.tablebox{margin:0 14px}
+details .tablebox{margin:0}
+td:first-child{min-width:75px}
+td{vertical-align:top}
+footer{font-size:15px;color:#5b5771;padding:25px 14px}
+@media(max-width:810px){.samples{grid-template-columns:1fr}body{font-size:16px}h3{font-size:19px}.samples figure{width:auto;margin:0}details{margin:15px 8px}summary{font-size:16px}}
+</style>
+<main>
+<header><p>RS-EoT Reproduction　/　遥感视觉推理</p>
+<h1>面向遥感图像理解的苏格拉底式提问与多阶段推理训练</h1></header>
+<nav><a href="#why">01 研究背景与目标</a><a href="#how">02 研究方法</a><a href="#results">03 实验结果</a><a href="#discussion">04 结论与讨论</a></nav>
+<section id="why"><h2>01　研究背景与目标</h2>
+<p>同一幅遥感影像中有多个相似的储罐。要回答“下方最靠左的储罐在哪里”，模型既要辨认罐顶，还要确定哪些储罐参与比较。我们固定影像，改变目标描述，考察预测框能否随之移动。</p></section>
+<section id="how"><h2>02　研究方法</h2>
+<h3>2.1　苏格拉底式提问与思维链数据集构建</h3>
+<p>推理者根据原题和前文提出子问题，感知者观察影像并描述相关细节，验证者将最终答案与标注比较。每条对话最多 $rounds 轮。示例中有 $accepted 条通过筛选，按提问、观察、再提问的顺序合并为训练示范。</p>
+<div class="samples">$samples</div>
+<h3>2.2　监督微调</h3><p>本次读取 RS-EoT-4K 的$sft_mode，共 $sft_records 条图文示范。给定影像和问题，模型依次学习追问、观察与最终回答。训练目标是响应词元的平均交叉熵，提示词和填充位置不参与计算。文献采用 $epochs 轮监督微调，学习率为 3 × 10⁻⁵。</p>
+<h3>2.3　两阶段组相对策略优化</h3>
+<p>每道题比较 $group_size 条候选回答。第一阶段按目标框的交并比评分，第二阶段按同图多选题中判断正确的选项比例评分。两者都以 90% 的准确性奖励与 10% 的格式奖励合成总分。</p>
+<details open><summary>定位和问答的计算示例</summary>
+<p>$ground_example</p><p>$vqa_example</p>$groups
+<p class="note">表中的候选回答来自教学算例。组内优势按同一问题的平均奖励与样本标准差计算。</p>
+</details></section>
+<section id="results" class="results"><h2>03　实验结果</h2>
+<h3>3.1　公开基准与分阶段消融</h3>
+<p class="note">下列两表来自 <a href="$url">Shao 等的 RS-EoT 研究</a>。基准比较和分阶段消融分别引用原文表 1 和表 4。得分单位为百分数，差值单位为百分点。</p>
+<details><summary>原文表 1　视觉问答与定位基准</summary>$benchmarks</details>
+<details open><summary>原文表 4　RSVQA 与 DIOR-RSVG 分阶段结果</summary>$stages</details>
+<h3>3.2　同图多目标指代实验</h3>
+<p>以下为 RS-EoT-7B 的实际推理结果。对 $scenes 幅影像中的 $n 条描述分别提问，模型以 NF4 量化和贪心解码生成像素坐标。</p>
+<div id="tanks" class="panel">$legend<div class="grid">$tanks</div></div>
+<p>上图在同一场景内改变目标尺度与方位条件。下图对比复合地物的整体范围与单辆汽车的局部边界。</p>
+<div id="localize" class="panel">$legend<div class="grid">$localize</div></div>
+<h3>同图目标与错配目标的比较</h3>
+<p class="note">固定每条描述的预测框，分别与指定目标及同图其余目标比较。先在每条描述内平均错配得分，再对所有描述等权平均。无效框和截断输出计零。</p>
+<div class="contrast">$by_category</div>
+<details><summary>查看全部 $n 条描述的预测坐标与得分</summary>$all_boxes</details>
+<h3>3.3　地物计数</h3>
+<div id="counts" class="panel"><div class="grid">$counts</div></div>
+<p>两道独立计数题中，$hits 道与参考数量相符。棒球场案例涉及画面边缘不完整的球场，储罐案例涉及规则排列之外的独立罐体。</p>
+</section>
+<section id="discussion"><h2>04　结论与讨论</h2>
+<p>预测框与指定目标的平均交并比为 <strong>$matched</strong>，与同图其他目标的平均交并比为 <strong>$other</strong>。有 $preferred 条描述的目标得分高于同图每一个其他标注框。$center 次预测的中心落入目标框，$above 次预测的交并比大于 0.5。</p>
+<p>同图对照可以区分两个问题。一是模型是否根据方位词选对了目标，二是预测框是否覆盖了目标的完整范围。影像中的局部标志有助于找到搜索区域，地物边界仍需单独判断。</p>
+</section>
+<footer>数据与模型　<a href="https://vrsbench.github.io/">VRSBench</a>　<a href="https://huggingface.co/datasets/ShaoRun/RS-EoT-4K">RS-EoT-4K</a>　<a href="https://huggingface.co/ShaoRun/RS-EoT-7B">RS-EoT-7B</a>　<a href="#why">回到开头</a></footer>
+</main></html>

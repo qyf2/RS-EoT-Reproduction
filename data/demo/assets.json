@@ -1,0 +1,66 @@
+{
+  "repository": "GeoX-Lab/Asking_like_Socrates",
+  "commit": "43b46ee89fb5e28537ca486fd9855033abdfdc70",
+  "files": [
+    {
+      "name": "01154_0000.png",
+      "size": 536813,
+      "sha256": "8c802198fb540321df4d1da5822ac1fb162bbc7218b7e210190859df448a68bf",
+      "git_blob_sha": "21537b22e875c2f868cde7d5cfd37975974170c8"
+    },
+    {
+      "name": "03527_0000.png",
+      "size": 549118,
+      "sha256": "83157e2820dfd51991a6a2290c917cc26f20181b1e1a34f4d548d433d8d71338",
+      "git_blob_sha": "f8ae59d76d715dc29df1abfd6273397d78cd012f"
+    },
+    {
+      "name": "03635_0000.png",
+      "size": 525177,
+      "sha256": "de9537290d05e2b5fd90079cb9d4423fe31e623addad2dc5fc77251c04ec6f14",
+      "git_blob_sha": "444e6af87ac26da02d5a4eece5476907f6ab2241"
+    },
+    {
+      "name": "P0869_0001.png",
+      "size": 498231,
+      "sha256": "029d9e72ba4ffb3f58a302e9545870fcd6b5b668a4590ab12725212ab8da1e95",
+      "git_blob_sha": "ffe82493be97a2cf6e3ce6489c46435d81260486"
+    },
+    {
+      "name": "P0874_0001.png",
+      "size": 551706,
+      "sha256": "3ce6bfe6a03fd0776943d6a8515374fd60cd0d69f57a8713b8ee249747b032d6",
+      "git_blob_sha": "4cccb25ffbf14a7de39280f58a83517e32e555f2"
+    },
+    {
+      "name": "P2653_0029.png",
+      "size": 204400,
+      "sha256": "d5d59f256ed67b03b6b55972b553271875d9c56107ac66a58c8363dbac0ce526",
+      "git_blob_sha": "03440b5775d671d000929dd72b204184ed836c78"
+    },
+    {
+      "name": "P2710_0006.png",
+      "size": 308553,
+      "sha256": "00bcd05e13db8caa2f92e57193f35a2092be9cf166c75a725657a7002e84942a",
+      "git_blob_sha": "faaeeeb289dac5815a3fe2f3d1d66663e223a475"
+    },
+    {
+      "name": "P4724_0133.png",
+      "size": 548228,
+      "sha256": "a5a3c6255f5c5be960820c804dba93f0bdd447991a358ef00fa523863d03aa1d",
+      "git_blob_sha": "06547011b80470a558d9833b55324a172b346959"
+    },
+    {
+      "name": "P6297_0011.png",
+      "size": 453702,
+      "sha256": "cb315207a3dbf31503b35d0a4ae221ceacda7675e0702283b4fb11eedbbe168d",
+      "git_blob_sha": "a6384f0f14e9398babb9f53f02d83a6477e8731a"
+    },
+    {
+      "name": "P8204_0099.png",
+      "size": 632883,
+      "sha256": "68abf9758a031a7cdcc95e60a4548ef9689e787d01b07aedb1d9f5d5bca7252f",
+      "git_blob_sha": "067d6157f4132b7fb7de3d91ff83eec4083b9d5c"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "rollouts": 4,
+  "kl_coef": 0.01,
+  "clip_delta": 0.2,
+  "learning_rate": 1e-6,
+  "epochs": 2,
+  "batch": 512,
+  "temperature": 1.0,
+  "max_response_length": 4096,
+  "reconstruction_seed": 42
+}

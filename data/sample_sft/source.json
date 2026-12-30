@@ -1,0 +1,14 @@
+{
+  "dataset": "ShaoRun/RS-EoT-4K",
+  "revision": "e2b016e75bda2921a3ed546a24d89b6a64af0ef9",
+  "sha256": "1d4af7ae53812ce0b41607e062f5a452340e519d980d8c248dedd3d444d3b94b",
+  "bytes": 2187242156,
+  "columns": [
+    "query",
+    "response",
+    "image"
+  ],
+  "full_dataset_length": 4333,
+  "included_row_indices": [0],
+  "modifications": "Column mapping to messages format and JPEG encoding via prepare_sft.py"
+}

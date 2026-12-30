@@ -1,0 +1,122 @@
+[
+  {
+    "id": "G01",
+    "image": "demo/images/01154_0000.png",
+    "task": "grounding",
+    "question": "Locate the object described as \"the expressway service area can be identified by the collection of buildings, including one with a blue roof in the center of the image.\" in the remote sensing image. Return the coordinates as \"[x1, y1, x2, y2]\"."
+  },
+  {
+    "id": "G02",
+    "image": "demo/images/01154_0000.png",
+    "task": "grounding",
+    "question": "Locate the object described as \"the small overpass is in the bottom-right section of the image, elevated above the highway.\" in the remote sensing image. Return the coordinates as \"[x1, y1, x2, y2]\"."
+  },
+  {
+    "id": "G03",
+    "image": "demo/images/03527_0000.png",
+    "task": "grounding",
+    "question": "Locate the object described as \"the largest storage tank is located in the middle-right part of the image.\" in the remote sensing image. Return the coordinates as \"[x1, y1, x2, y2]\"."
+  },
+  {
+    "id": "G04",
+    "image": "demo/images/03527_0000.png",
+    "task": "grounding",
+    "question": "Locate the object described as \"the left-most storage tank located at the bottom.\" in the remote sensing image. Return the coordinates as \"[x1, y1, x2, y2]\"."
+  },
+  {
+    "id": "G05",
+    "image": "demo/images/03527_0000.png",
+    "task": "grounding",
+    "question": "Locate the object described as \"the storage tank positioned nearest to the bottom of the image.\" in the remote sensing image. Return the coordinates as \"[x1, y1, x2, y2]\"."
+  },
+  {
+    "id": "G06",
+    "image": "demo/images/03635_0000.png",
+    "task": "grounding",
+    "question": "Locate the object described as \"the larger baseball field located to the left has its infield dirt visible and is encompassed by a green outfield.\" in the remote sensing image. Return the coordinates as \"[x1, y1, x2, y2]\"."
+  },
+  {
+    "id": "G07",
+    "image": "demo/images/03635_0000.png",
+    "task": "grounding",
+    "question": "Locate the object described as \"the smaller baseball field situated on the right side of the image contains a  dirt infield .\" in the remote sensing image. Return the coordinates as \"[x1, y1, x2, y2]\"."
+  },
+  {
+    "id": "G08",
+    "image": "demo/images/P0869_0001.png",
+    "task": "grounding",
+    "question": "Locate the object described as \"the small vehicle located at the bottom-middle, placed nearest to the edge of the image.\" in the remote sensing image. Return the coordinates as \"[x1, y1, x2, y2]\"."
+  },
+  {
+    "id": "G09",
+    "image": "demo/images/P0869_0001.png",
+    "task": "grounding",
+    "question": "Locate the object described as \"the small vehicle situated on the bottom towards the rightmost boundary of the image.\" in the remote sensing image. Return the coordinates as \"[x1, y1, x2, y2]\"."
+  },
+  {
+    "id": "G10",
+    "image": "demo/images/P0869_0001.png",
+    "task": "grounding",
+    "question": "Locate the object described as \"the small vehicle positioned in the middle-left portion of the image, which is the top-most vehicle in the cluster of vehicles to the left side.\" in the remote sensing image. Return the coordinates as \"[x1, y1, x2, y2]\"."
+  },
+  {
+    "id": "G12",
+    "image": "demo/images/P2653_0029.png",
+    "task": "grounding",
+    "question": "Locate the object described as \"the large vehicle positioned close to the left boundary of the image at the bottom.\" in the remote sensing image. Return the coordinates as \"[x1, y1, x2, y2]\"."
+  },
+  {
+    "id": "G13",
+    "image": "demo/images/P2653_0029.png",
+    "task": "grounding",
+    "question": "Locate the object described as \"the small vehicle located adjacent to the left boundary of the image in the bottom-left area.\" in the remote sensing image. Return the coordinates as \"[x1, y1, x2, y2]\"."
+  },
+  {
+    "id": "G14",
+    "image": "demo/images/P2710_0006.png",
+    "task": "grounding",
+    "question": "Locate the object described as \"the storage tank located towards the center-most of the image.\" in the remote sensing image. Return the coordinates as \"[x1, y1, x2, y2]\"."
+  },
+  {
+    "id": "G15",
+    "image": "demo/images/P2710_0006.png",
+    "task": "grounding",
+    "question": "Locate the object described as \"the top-right storage tank in the image.\" in the remote sensing image. Return the coordinates as \"[x1, y1, x2, y2]\"."
+  },
+  {
+    "id": "G17",
+    "image": "demo/images/P6297_0011.png",
+    "task": "grounding",
+    "question": "Locate the object described as \"the vehicle located towards the bottom-middle of the image.\" in the remote sensing image. Return the coordinates as \"[x1, y1, x2, y2]\"."
+  },
+  {
+    "id": "G18",
+    "image": "demo/images/P6297_0011.png",
+    "task": "grounding",
+    "question": "Locate the object described as \"the vehicle situated around the center of the image.\" in the remote sensing image. Return the coordinates as \"[x1, y1, x2, y2]\"."
+  },
+  {
+    "id": "G19",
+    "image": "demo/images/P8204_0099.png",
+    "task": "grounding",
+    "question": "Locate the object described as \"the vehicle parked on the bottom-right, near the edge of the image.\" in the remote sensing image. Return the coordinates as \"[x1, y1, x2, y2]\"."
+  },
+  {
+    "id": "G20",
+    "image": "demo/images/P8204_0099.png",
+    "task": "grounding",
+    "question": "Locate the object described as \"the vehicle positioned towards the bottom-middle of the image.\" in the remote sensing image. Return the coordinates as \"[x1, y1, x2, y2]\"."
+  },
+  {
+    "id": "Q01",
+    "image": "demo/images/03635_0000.png",
+    "task": "vqa",
+    "question": "How many baseball fields are depicted in this image?"
+  },
+  {
+    "id": "Q10",
+    "image": "demo/images/P2710_0006.png",
+    "task": "vqa",
+    "question": "What is the answer to the following question How many storage tanks are visible?"
+  }
+]

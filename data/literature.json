@@ -1,0 +1,32 @@
+{
+  "source": "Shao R, Li Z, Zhang Z, et al. Asking like Socrates: Socrates Helps VLMs Understand Remote Sensing Images. arXiv:2511.22396v2, 2026-04-08.",
+  "url": "https://arxiv.org/abs/2511.22396v2",
+  "units": {"score": "%", "delta_pp": "百分点"},
+  "tables": {
+    "benchmarks": "原文表 1 节选。base 为 Qwen2.5-VL-7B-Instruct，eot 为 RS-EoT-7B。",
+    "synthesis": "原文表 3 节选。FIT-RSFG-VQA 上的两种思维链合成方法。",
+    "stages": "原文表 4 节选。问答使用 RSVQA，定位使用 DIOR-RSVG。",
+    "reconstruction": "原文表 5。RSVQA 上的两种问答组织方式。"
+  },
+  "benchmarks": [
+    {"dataset": "RSFG-VQA",    "metric": "Avg@5", "base": 62.45, "eot": 67.85},
+    {"dataset": "VRSBench-VQA","metric": "Avg@5", "base": 62.45, "eot": 63.09},
+    {"dataset": "RSVQA",       "metric": "Avg@5", "base": 67.20, "eot": 75.16},
+    {"dataset": "DIOR-RSVG",   "metric": "mIoU",  "base": 35.64, "eot": 45.29},
+    {"dataset": "VRSBench-Ref","metric": "mIoU",  "base": 21.99, "eot": 48.04}
+  ],
+  "synthesis": {
+    "baseline": {"method": "GLM-4.5V", "Avg@5": 66.25, "Conv@5": 66.58, "Pass@5": 77.99},
+    "proposed": {"method": "SocraticAgent", "Avg@5": 64.82, "Conv@5": 67.35, "Pass@5": 85.89}
+  },
+  "stages": [
+    {"stage": "基座模型", "Avg@5": 67.20, "Conv@5": 67.45, "Pass@5": 77.95, "IoU@50": 35.40, "mIoU": 35.64},
+    {"stage": "监督微调", "Avg@5": 70.73, "Conv@5": 74.05, "Pass@5": 91.96, "IoU@50": 8.81, "mIoU": 13.95},
+    {"stage": "定位强化学习", "Avg@5": 69.51, "Conv@5": 72.01, "Pass@5": 90.63, "IoU@50": 48.41, "mIoU": 45.57},
+    {"stage": "问答强化学习", "Avg@5": 75.16, "Conv@5": 78.29, "Pass@5": 92.51, "IoU@50": 48.23, "mIoU": 45.52}
+  ],
+  "reconstruction": {
+    "baseline": {"method": "自由回答", "Avg@5": 74.73, "Conv@5": 76.86, "Pass@5": 90.91},
+    "proposed": {"method": "同图多选", "Avg@5": 75.16, "Conv@5": 78.29, "Pass@5": 92.51}
+  }
+}

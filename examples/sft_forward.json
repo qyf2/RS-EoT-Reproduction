@@ -1,0 +1,12 @@
+{
+  "model": "ShaoRun/RS-EoT-7B",
+  "operation": "teacher_forced_forward",
+  "updates": 0,
+  "image": "images/0.jpg",
+  "answer": "Large",
+  "prompt_tokens_masked": 369,
+  "response_tokens": 308,
+  "masked_ce": 0.07372994440426778,
+  "model_loss": 0.07372993975877762,
+  "abs_error": 4.645490159216337e-09
+}

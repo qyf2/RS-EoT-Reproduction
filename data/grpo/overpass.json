@@ -1,0 +1,10 @@
+{
+  "image": "01154_0000.png",
+  "problem": "<image> What are the normalized bounding box coordinates (x1, y1, x2, y2; values in [0,1000]) for 'the small overpass is in the bottom-right section of the image, elevated above the highway.'?",
+  "bbox": [
+    790,
+    790,
+    870,
+    840
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "image": "img_0003.jpg",
+  "pairs": [
+    {
+      "question": "What is the number of roads?",
+      "answer": "2"
+    },
+    {
+      "question": "Are there more woods than roads?",
+      "answer": "no"
+    },
+    {
+      "question": "Is a road present?",
+      "answer": "yes"
+    },
+    {
+      "question": "How many woods are there?",
+      "answer": "1"
+    },
+    {
+      "question": "Is a building present?",
+      "answer": "no"
+    },
+    {
+      "question": "Is there a wood?",
+      "answer": "yes"
+    },
+    {
+      "question": "Are there less square woods than roads?",
+      "answer": "yes"
+    },
+    {
+      "question": "What is the number of roads on the right of the wood?",
+      "answer": "0"
+    },
+    {
+      "question": "What is the number of rectangular woods?",
+      "answer": "1"
+    },
+    {
+      "question": "Is a square wood present?",
+      "answer": "no"
+    },
+    {
+      "question": "Is the number of woods equal to the number of roads?",
+      "answer": "no"
+    },
+    {
+      "question": "Is there a medium building?",
+      "answer": "no"
+    }
+  ]
+}

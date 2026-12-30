@@ -1,0 +1,14 @@
+{
+  "image": "img_2432.jpg",
+  "problem": "针对上面的图像，下面选项中答案能够正确回答问题的有哪些。\nA. Q: How many roads are there? | A: 5\nB. Q: Is there a road? | A: yes\nC. Q: What is the number of buildings? | A: 3\nD. Q: Is a residential building present? | A: no",
+  "options": {
+    "A": "Q: How many roads are there? | A: 5",
+    "B": "Q: Is there a road? | A: yes",
+    "C": "Q: What is the number of buildings? | A: 3",
+    "D": "Q: Is a residential building present? | A: no"
+  },
+  "labels": [
+    "A",
+    "B"
+  ]
+}
